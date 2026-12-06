@@ -52,3 +52,4 @@ button:focus-visible { outline:4px solid var(--accent); outline-offset:3px; }
   .count { font-size:clamp(5rem,26vh,8rem); }
   .count-button { min-height:105px; }
 }
+.app-version { text-align:center; font-size:0.75rem; color:var(--muted); margin:0; }
