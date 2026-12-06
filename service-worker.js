@@ -3,7 +3,7 @@
   Adapted from the proven module-library/offline-app-shell pattern.
 */
 
-const CACHE_NAME = "tap-counter-shell-v2";
+const CACHE_NAME = "tap-counter-shell-v3";
 const APP_SHELL = [
   "./",
   "./index.html",
