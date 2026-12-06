@@ -3,7 +3,7 @@
   Adapted from the proven module-library/offline-app-shell pattern.
 */
 
-const CACHE_NAME = "tap-counter-shell-v1";
+const CACHE_NAME = "tap-counter-shell-v2";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -24,7 +24,7 @@ self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys()
       .then((keys) => Promise.all(
-        keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key))
+        keys.filter((key) => key.startsWith("tap-counter-shell-") && key !== CACHE_NAME).map((key) => caches.delete(key))
       ))
       .then(() => self.clients.claim())
   );
