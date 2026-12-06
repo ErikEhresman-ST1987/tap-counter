@@ -3,11 +3,11 @@
   Adapted from the proven module-library/offline-app-shell pattern.
 */
 
-const CACHE_NAME = "tap-counter-shell-v3";
+const CACHE_NAME = "tap-counter-shell-v4";
 const APP_SHELL = [
   "./",
   "./index.html",
-  "./styles.css",
+  "./styles.css?v=1.3",
   "./app.js",
   "./local-json-state.js"
 ];
@@ -15,7 +15,7 @@ const APP_SHELL = [
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll(APP_SHELL))
+      .then((cache) => cache.addAll(APP_SHELL.map(url => new Request(url, { cache: 'reload' }))))
       .then(() => self.skipWaiting())
   );
 });
