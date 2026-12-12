@@ -3,7 +3,7 @@
   Adapted from the proven module-library/offline-app-shell pattern.
 */
 
-const CACHE_NAME = "tap-counter-shell-v4";
+const CACHE_NAME = "tap-counter-shell-v5";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -34,7 +34,7 @@ self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
 
   const url = new URL(event.request.url);
-  if (url.origin !== self.location.origin) return;
+  if (!url.href.startsWith(self.registration.scope)) return;
 
   const isNavigation = event.request.mode === "navigate";
 
@@ -51,9 +51,9 @@ self.addEventListener("fetch", (event) => {
       })
       .catch(async () => {
         if (isNavigation) {
-          return (await caches.match("./index.html")) || Response.error();
+          return (await (await caches.open(CACHE_NAME)).match("./index.html")) || Response.error();
         }
-        return (await caches.match(event.request)) || Response.error();
+        return (await (await caches.open(CACHE_NAME)).match(event.request)) || Response.error();
       })
   );
 });
